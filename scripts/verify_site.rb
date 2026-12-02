@@ -34,6 +34,12 @@ EXPECTED = %w[
 ].freeze
 
 POSTS = {
+  "archive/one-page-one-action-learning-materials/index.html" => {
+    author: "도서출판 날자 · 날자꾸러미 편집부",
+    required_text: "한 장에 하나씩은 모든 자료에 적용하는 규칙이 아니라",
+    anchors: %w[summary scope first-action amount layout images test checklist conclusion],
+    source_count: 3
+  },
   "archive/well-intentioned-words-and-intellectual-disability-stigma/index.html" => {
     author: "도서출판 날자 · 날자꾸러미 편집부",
     required_text: "좋은 뜻이었다는 설명만으로 그 경험이 사라지지는 않는다",
@@ -296,6 +302,17 @@ POSTS = {
 }.freeze
 
 SEO_PILLARS = {
+  "_posts/2026-12-02-one-page-one-action-learning-materials.md" => {
+    primary_query: "지적장애인 학습자료 만들기",
+    bridge_queries: ["발달장애인 학습자료", "인지 접근성 학습자료"],
+    scope_explanation: "이 글은 지적장애 청소년·성인을 위한 학습자료를 만드는 교육 실무자를 중심 독자로 하며, 모든 학습자에게 같은 정보량이나 배치가 맞는다고 전제하지 않습니다.",
+    related_urls: %w[
+      /archive/adult-respectful-learning-materials-for-intellectual-disabilities/
+      /archive/easy-information-and-reading-comprehension/
+      /archive/why-self-advocate-review-must-start-at-planning/
+    ],
+    updated: Date.new(2026, 12, 2)
+  },
   "_posts/2026-10-28-ai-chatbot-safety-with-support.md" => {
     primary_query: "지적장애인 AI 챗봇",
     bridge_queries: ["발달장애 AI 안전", "발달장애 디지털 접근성"],
@@ -763,8 +780,8 @@ if home.file?
   story_list = html[%r{<div class="story-list"[^>]*>.*?</div>}m].to_s
   first_regular_story = story_list.match(%r{<article class="story-list-item">.*?</article>}m)&.to_s
 
-  unless first_regular_story&.include?("선의의 말이 낙인이 될 때, 다시 물어볼 것")
-    errors << "index.html: well-intentioned words article is not the newest regular story"
+  unless first_regular_story&.include?("한 장에 하나씩, 무엇을 덜고 무엇을 남길까")
+    errors << "index.html: one-page-one-action article is not the newest regular story"
   end
   if story_list.include?("지적장애인 안전 문해력: 친구라는 이름의 착취를 알아차리는 법")
     errors << "index.html: story list must show only latest 4 regular posts"
@@ -1148,7 +1165,7 @@ feed = SITE.join("feed.xml")
 if feed.file?
   feed_text = feed.read
   errors << "feed.xml: missing Korean booklet" unless feed_text.include?("#{BASEURL}/archive/ai-to-people-with-intellectual-disabilities-ko/")
-  errors << "feed.xml: missing English booklet" unless feed_text.include?("#{BASEURL}/archive/ai-to-people-with-intellectual-disabilities/")
+  errors << "feed.xml: English booklet should leave the latest 10" if feed_text.include?("#{BASEURL}/archive/ai-to-people-with-intellectual-disabilities/")
   errors << "feed.xml: missing self-instruction article" unless feed_text.include?(self_instruction_url)
   errors << "feed.xml: adult reading program article should leave the latest 10" if feed_text.include?(adult_reading_program_url)
   errors << "feed.xml: learning motivation article should leave the latest 10" if feed_text.include?(learning_motivation_url)
@@ -1522,7 +1539,7 @@ end
 end
 
 perspective_link = "#{BASEURL}/archive/the-wish-to-learn-that-my-child-and-i-share/"
-%w[index.html topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing learning perspective essay" unless SITE.join(path).read.include?(perspective_link)
 end
 %w[learning-rights-and-literacy-support-for-intellectual-disabilities adult-respectful-learning-materials-for-intellectual-disabilities].each do |slug|
@@ -1547,8 +1564,16 @@ end
   path = SITE.join("archive", slug, "index.html")
   errors << "#{slug}: missing AI portrayals backlink" unless path.file? && path.read.include?(ai_portrayals_link)
 end
-unless feed_entry_ids.first == "https://yunycho.github.io#{well_intentioned_words_link.chomp('/')}"
-  errors << "feed.xml: well-intentioned words article must be the newest entry"
+one_page_one_action_link = "#{BASEURL}/archive/one-page-one-action-learning-materials/"
+%w[index.html topics/index.html sitemap.xml feed.xml].each do |path|
+  errors << "#{path}: missing one-page-one-action article" unless SITE.join(path).read.include?(one_page_one_action_link)
+end
+%w[adult-respectful-learning-materials-for-intellectual-disabilities easy-information-and-reading-comprehension why-self-advocate-review-must-start-at-planning].each do |slug|
+  path = SITE.join("archive", slug, "index.html")
+  errors << "#{slug}: missing one-page-one-action backlink" unless path.file? && path.read.include?(one_page_one_action_link)
+end
+unless feed_entry_ids.first == "https://yunycho.github.io#{one_page_one_action_link.chomp('/')}"
+  errors << "feed.xml: one-page-one-action article must be the newest entry"
 end
 paper_link = "#{BASEURL}/archive/why-nalkku-makes-paper-worksheets/"
 %w[index.html topics/index.html sitemap.xml feed.xml].each do |path|
