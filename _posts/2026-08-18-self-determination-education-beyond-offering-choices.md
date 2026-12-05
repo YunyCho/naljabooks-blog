@@ -33,6 +33,7 @@ related:
   - when-yes-is-not-informed-agreement
   - what-adults-with-developmental-disabilities-want-to-learn
   - how-naljakkurumi-designs-lifelong-learning-for-adults-with-intellectual-disabilities
+  - why-language-matters-in-the-ai-age
 toc:
   - id: summary
     title: "핵심 요약"
