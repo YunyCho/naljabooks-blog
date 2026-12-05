@@ -34,6 +34,12 @@ EXPECTED = %w[
 ].freeze
 
 POSTS = {
+  "archive/why-language-matters-in-the-ai-age/index.html" => {
+    author: "도서출판 날자 · 날자꾸러미 편집부",
+    required_text: "자신의 의지를 기술적·사회적 실행으로 연결할 수 있도록 준비하는 교육",
+    anchors: %w[summary interface execution writing education history],
+    source_count: 3
+  },
   "archive/one-page-one-action-learning-materials/index.html" => {
     author: "도서출판 날자 · 날자꾸러미 편집부",
     required_text: "한 장에 하나씩은 모든 자료에 적용하는 규칙이 아니라",
@@ -768,6 +774,8 @@ Dir.glob(SITE.join("**/*.html")).sort.each do |file|
   errors << "#{relative}: root-relative path bypasses baseurl: #{unsafe_path}" if unsafe_path
 end
 
+archive = SITE.join("archive/index.html")
+archive_items = archive.file? ? archive.read.scan(%r{<article class="archive-list-item">.*?</article>}m) : []
 home = SITE.join("index.html")
 if home.file?
   html = home.read
@@ -778,56 +786,12 @@ if home.file?
   declaration_path = "/naljabooks-blog/archive/ai-must-benefit-people-with-intellectual-disabilities/"
   featured_story = html[%r{<article class="featured-story">.*?</article>}m].to_s
   story_list = html[%r{<div class="story-list"[^>]*>.*?</div>}m].to_s
-  first_regular_story = story_list.match(%r{<article class="story-list-item">.*?</article>}m)&.to_s
-
-  unless first_regular_story&.include?("한 장에 하나씩, 무엇을 덜고 무엇을 남길까")
-    errors << "index.html: one-page-one-action article is not the newest regular story"
+  story_links = story_list.scan(%r{<h3><a href="([^"]+)">}).flatten
+  latest_regular_links = archive_items.reject { |item| item.include?("<span>고정 선언문</span>") }.first(4).map do |item|
+    item[%r{<h3><a href="([^"]+)">}, 1]
   end
-  if story_list.include?("지적장애인 안전 문해력: 친구라는 이름의 착취를 알아차리는 법")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("성인 발달장애인 평생교육 수요: 2025 조사로 본 배움의 우선순위")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("진단 가림 현상: 지적장애인의 다른 어려움을 장애 탓으로 돌릴 때")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("지적장애인의 통증과 감각 문제가 지능 탓으로 오인될 때")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("지적장애인의 혼잣말을 문제행동으로만 보면 놓치는 것")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("지적장애인의 동의: 진짜 동의를 확인하는 기준")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("말로 표현된 것만으로 지적장애인의 이해를 판단하면 안 되는 이유")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("경도 지적장애 문해력 교육: 청소년·성인의 학습권을 위한 지원")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("지적장애인 독서권과 문해력 지원의 차이")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("AI 교육자료를 사람이 검토해야 하는 이유")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("AI 시대 전환과 지적장애인: 위험·기회·설계 원칙")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("특수교육 AI: 지적장애인 학습을 돕는 기준")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("정답률보다 삶의 질 변화를 성과로 보는 이유")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  if story_list.include?("날자꾸러미가 AI와 종이 학습지를 함께 쓰는 이유")
-    errors << "index.html: story list must show only latest 4 regular posts"
-  end
-  story_list_items = story_list.scan(%r{<article class="story-list-item">.*?</article>}m)
-  unless story_list_items.length == 4
-    errors << "index.html: expected exactly 4 latest regular stories, found #{story_list_items.length}"
+  unless story_links == latest_regular_links
+    errors << "index.html: expected the latest 4 unpinned archive articles in order"
   end
   unless html.include?(%(/naljabooks-blog/archive/">전체 글 보기))
     errors << "index.html: missing full archive link"
@@ -841,9 +805,6 @@ if home.file?
   end
   unless html.scan(%(href="#{declaration_path}")).length == 1
     errors << "index.html: pinned declaration must appear exactly once"
-  end
-  if story_list.include?("유추 학습과 일상생활 전이: 배운 관계를 생활에 연결하는 방법")
-    errors << "index.html: story list must show only latest 4 regular posts"
   end
 
   {
@@ -919,7 +880,6 @@ if topics.file?
   end
 end
 
-archive = SITE.join("archive/index.html")
 if archive.file?
   html = archive.read
   {
@@ -933,10 +893,9 @@ if archive.file?
   }.each do |label, marker|
     errors << "archive/index.html: missing #{label}" unless html.include?(marker)
   end
-  post_links = html.scan(%r{<article class="archive-list-item">}).length
   expected_posts = Dir.glob(ROOT.join("_posts/*")).length
-  unless post_links == expected_posts
-    errors << "archive/index.html: expected #{expected_posts} posts, found #{post_links}"
+  unless archive_items.length == expected_posts
+    errors << "archive/index.html: expected #{expected_posts} posts, found #{archive_items.length}"
   end
 end
 
@@ -1163,31 +1122,14 @@ end
 
 feed = SITE.join("feed.xml")
 if feed.file?
-  feed_text = feed.read
-  errors << "feed.xml: missing Korean booklet" unless feed_text.include?("#{BASEURL}/archive/ai-to-people-with-intellectual-disabilities-ko/")
-  errors << "feed.xml: English booklet should leave the latest 10" if feed_text.include?("#{BASEURL}/archive/ai-to-people-with-intellectual-disabilities/")
-  errors << "feed.xml: missing self-instruction article" unless feed_text.include?(self_instruction_url)
-  errors << "feed.xml: adult reading program article should leave the latest 10" if feed_text.include?(adult_reading_program_url)
-  errors << "feed.xml: learning motivation article should leave the latest 10" if feed_text.include?(learning_motivation_url)
-  errors << "feed.xml: missing Microsoft inclusive design article" unless feed_text.include?("#{BASEURL}/archive/microsoft-inclusive-design/")
-  errors << "feed.xml: money management education article should leave the latest 10" if feed_text.include?(money_management_url)
-  errors << "feed.xml: education-demand article should leave the latest 10" if feed_text.include?(education_demand_url)
-  errors << "feed.xml: adult-respectful learning materials article should leave the latest 10" if feed_text.include?(adult_respectful_materials_url)
-  errors << "feed.xml: safety education practice article should leave the latest 10" if feed_text.include?(intellectual_disability_safety_education_url)
-  if feed_text.include?(diagnostic_overshadowing_url)
-    errors << "feed.xml: feed must contain only the latest 10 posts"
+  archive_dates_by_id = archive_items.to_h do |item|
+    path = item[%r{<h3><a href="([^"]+)">}, 1].to_s
+    ["https://yunycho.github.io#{path.chomp('/')}", item[%r{<time datetime="([^"]+)">}, 1]]
   end
-  if feed_text.include?(safety_literacy_url)
-    errors << "feed.xml: feed must contain only the latest 10 posts"
-  end
-  if feed_text.include?(literacy_support_url)
-    errors << "feed.xml: feed must contain only the latest 10 posts"
-  end
-  if feed_text.include?(ai_paper_url)
-    errors << "feed.xml: feed must contain only the latest 10 posts"
-  end
-  if feed_text.include?(human_review_ai_url)
-    errors << "feed.xml: feed must contain only the latest 10 posts"
+  feed_entry_ids = feed.read.scan(%r{<entry\b[^>]*>.*?<id>(.*?)</id>}m).flatten
+  feed_dates = archive_dates_by_id.values_at(*feed_entry_ids)
+  unless feed_entry_ids.uniq == feed_entry_ids && feed_dates == archive_dates_by_id.values.first(10)
+    errors << "feed.xml: expected the latest 10 archive entries in publication order"
   end
 end
 
@@ -1507,7 +1449,7 @@ end
 errors << "index.html: inclusive meeting article should leave the latest 4" if SITE.join("index.html").read.include?(meeting_link)
 
 self_instruction_link = "#{BASEURL}/archive/intellectual-disability-self-instruction-for-multi-step-tasks/"
-%w[topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing self-instruction article" unless SITE.join(path).read.include?(self_instruction_link)
 end
 %w[how-and-when-to-fade-prompts-for-intellectual-disability-learning intellectual-disability-review-spacing-and-retrieval analogy-learning-and-transfer-to-daily-life].each do |slug|
@@ -1520,13 +1462,13 @@ end
 end
 
 differences_link = "#{BASEURL}/archive/intellectual-disability-and-autism-differences/"
-%w[topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing intellectual-disability and autism article" unless SITE.join(path).read.include?(differences_link)
 end
 errors << "index.html: intellectual-disability and autism article should leave the latest 4" if SITE.join("index.html").read.include?(differences_link)
 
 ai_chatbot_link = "#{BASEURL}/archive/ai-chatbot-safety-with-support/"
-%w[topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing AI chatbot safety article" unless SITE.join(path).read.include?(ai_chatbot_link)
 end
 %w[how-ai-can-support-learning-for-people-with-intellectual-disabilities why-human-review-is-needed-for-ai-learning-materials self-determination-education-beyond-offering-choices].each do |slug|
@@ -1546,10 +1488,8 @@ end
   path = SITE.join("archive", slug, "index.html")
   errors << "#{slug}: missing learning perspective backlink" unless path.file? && path.read.include?(perspective_link)
 end
-feed_entry_ids = SITE.join("feed.xml").read.scan(%r{<entry\b[^>]*>.*?<id>(.*?)</id>}m).flatten
-errors << "feed.xml: expected 10 article entries" unless feed_entry_ids.length == 10
 well_intentioned_words_link = "#{BASEURL}/archive/well-intentioned-words-and-intellectual-disability-stigma/"
-%w[index.html topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing well-intentioned words article" unless SITE.join(path).read.include?(well_intentioned_words_link)
 end
 %w[adult-respectful-learning-materials-for-intellectual-disabilities self-determination-education-beyond-offering-choices why-self-advocate-review-must-start-at-planning].each do |slug|
@@ -1557,7 +1497,7 @@ end
   errors << "#{slug}: missing well-intentioned words backlink" unless path.file? && path.read.include?(well_intentioned_words_link)
 end
 ai_portrayals_link = "#{BASEURL}/archive/ai-portrayals-of-intellectual-disability/"
-%w[index.html topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing AI portrayals article" unless SITE.join(path).read.include?(ai_portrayals_link)
 end
 %w[the-wish-to-learn-that-my-child-and-i-share why-human-review-is-needed-for-ai-learning-materials self-determination-education-beyond-offering-choices].each do |slug|
@@ -1565,22 +1505,24 @@ end
   errors << "#{slug}: missing AI portrayals backlink" unless path.file? && path.read.include?(ai_portrayals_link)
 end
 one_page_one_action_link = "#{BASEURL}/archive/one-page-one-action-learning-materials/"
-%w[index.html topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing one-page-one-action article" unless SITE.join(path).read.include?(one_page_one_action_link)
 end
 %w[adult-respectful-learning-materials-for-intellectual-disabilities easy-information-and-reading-comprehension why-self-advocate-review-must-start-at-planning].each do |slug|
   path = SITE.join("archive", slug, "index.html")
   errors << "#{slug}: missing one-page-one-action backlink" unless path.file? && path.read.include?(one_page_one_action_link)
 end
-unless feed_entry_ids.first == "https://yunycho.github.io#{one_page_one_action_link.chomp('/')}"
-  errors << "feed.xml: one-page-one-action article must be the newest entry"
-end
 paper_link = "#{BASEURL}/archive/why-nalkku-makes-paper-worksheets/"
-%w[index.html topics/index.html sitemap.xml feed.xml].each do |path|
+%w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing paper worksheets editorial" unless SITE.join(path).read.include?(paper_link)
 end
-if feed_entry_ids.include?("https://yunycho.github.io#{review_link.chomp('/')}")
-  errors << "feed.xml: review spacing article should leave the latest 10 entries"
+language_link = "#{BASEURL}/archive/why-language-matters-in-the-ai-age/"
+%w[archive/index.html topics/index.html sitemap.xml].each do |path|
+  errors << "#{path}: missing AI and language editorial" unless SITE.join(path).read.include?(language_link)
+end
+%w[reading-rights-and-literacy-support-for-intellectual-disabilities self-determination-education-beyond-offering-choices ai-chatbot-safety-with-support].each do |slug|
+  path = SITE.join("archive", slug, "index.html")
+  errors << "#{slug}: missing AI and language backlink" unless path.file? && path.read.include?(language_link)
 end
 errors << "index.html: self-instruction article should leave the latest 4" if SITE.join("index.html").read.include?(self_instruction_link)
 errors << "feed.xml: self-advocacy organizations article should leave the latest 10" if SITE.join("feed.xml").read.include?(self_advocacy_organizations_link)

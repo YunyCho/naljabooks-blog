@@ -25,6 +25,7 @@ related:
   - how-ai-can-support-learning-for-people-with-intellectual-disabilities
   - why-human-review-is-needed-for-ai-learning-materials
   - self-determination-education-beyond-offering-choices
+  - why-language-matters-in-the-ai-age
 toc:
   - id: summary
     title: "핵심 요약"
