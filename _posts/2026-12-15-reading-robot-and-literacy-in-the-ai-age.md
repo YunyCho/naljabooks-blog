@@ -41,9 +41,9 @@ sources:
 
 지하철에 나란히 앉은 승객들이 스마트폰을 들여다봅니다. 그 사이에 앉은 로봇은 책을 펼치고 있습니다. 에드워드 소렐이 그린 《뉴요커》 2026년 12월 14일자 표지 「Brave New World(멋진 신세계)」의 한 장면입니다. [1](#source-1)
 
-[![에드워드 소렐의 뉴요커 표지. 지하철 승객들이 스마트폰을 보는 사이에 로봇 한 대가 책을 읽고 있습니다.](https://imagerenderer.com/images/rendered/share/72273425&domainId=12)](https://condenaststore.com/featured/brave-new-world-edward-sorel.html)\
-*에드워드 소렐, 「Brave New World」, 《뉴요커》 2026년 12월 14일자*
-{: style="max-width: 25rem; margin: 1.5rem auto; text-align: center;"}
+{% include embedded-x-post.html anchor="new-yorker-cover" url="https://x.com/NewYorker/status/2129961640821141809" label="뉴요커 공식 게시물에서 12월 14일자 표지 보기" %}
+
+[뉴요커 원문에서 표지와 작가 인터뷰 보기](https://www.newyorker.com/culture/cover-story/edward-sorels-brave-new-world)
 
 책을 읽는 쪽이 로봇이라는 설정은 **AI 시대 문해력**에 관한 질문을 남깁니다. AI가 한 페이지를 순식간에 읽고 설명해 줄 때, 우리는 그 도움을 어떻게 써야 더 깊이 이해하고 자기 생각을 표현할 수 있을까요?
 
