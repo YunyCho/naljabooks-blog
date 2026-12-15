@@ -1512,6 +1512,15 @@ end
   path = SITE.join("archive", slug, "index.html")
   errors << "#{slug}: missing one-page-one-action backlink" unless path.file? && path.read.include?(one_page_one_action_link)
 end
+
+disability_lifelong_education_act_link = "#{BASEURL}/archive/disability-lifelong-education-act/"
+%w[topics/index.html sitemap.xml].each do |path|
+  errors << "#{path}: missing disability lifelong education act article" unless SITE.join(path).read.include?(disability_lifelong_education_act_link)
+end
+%w[reading-rights-and-literacy-support-for-intellectual-disabilities easy-information-and-reading-comprehension].each do |slug|
+  path = SITE.join("archive", slug, "index.html")
+  errors << "#{slug}: missing disability lifelong education act backlink" unless path.file? && path.read.include?(disability_lifelong_education_act_link)
+end
 paper_link = "#{BASEURL}/archive/why-nalkku-makes-paper-worksheets/"
 %w[topics/index.html sitemap.xml].each do |path|
   errors << "#{path}: missing paper worksheets editorial" unless SITE.join(path).read.include?(paper_link)

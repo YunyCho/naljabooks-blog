@@ -30,6 +30,7 @@ related:
   - why-easy-text-alone-is-not-enough
   - why-literacy-support-is-needed-for-mild-intellectual-disability-youth-and-adults
   - reading-rights-and-literacy-support-for-intellectual-disabilities
+  - disability-lifelong-education-act
 toc:
   - id: summary
     title: "핵심 요약"

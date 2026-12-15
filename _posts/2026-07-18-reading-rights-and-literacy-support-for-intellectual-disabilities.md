@@ -19,6 +19,7 @@ tags: ["지적장애", "독서권", "문해력 지원", "읽기 쉬운 책", "�
 related:
   - adult-developmental-disability-reading-program-beyond-decoding
   - why-language-matters-in-the-ai-age
+  - disability-lifelong-education-act
 toc:
   - id: summary
     title: "핵심 요약"
