@@ -4,9 +4,9 @@ lang: ko-KR
 content_type: article
 title: "2027년 5월, 학교를 마친 뒤에도 배움을 계획할 수 있게 됩니다"
 description: "2027년 5월 12일 시행되는 장애인평생교육법에서 개인별교육지원계획, 시·군·구 장애인평생학습센터, 문해교육과 학력 인정, 시행 전에 확인할 사항을 살펴봅니다."
-date: 2026-12-15
-updated: 2026-12-15
-last_modified_at: 2026-12-15
+date: 2026-12-16
+updated: 2026-12-16
+last_modified_at: 2026-12-16
 author:
   name: "도서출판 날자 · 날자꾸러미 편집부"
   url: "https://naljabooks.com"
