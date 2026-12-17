@@ -98,9 +98,11 @@ sources:
 
 ## IndexNow 자동 제출
 
-`main` 브랜치에 공개 콘텐츠가 반영되면 `.github/workflows/indexnow.yml`이 같은 커밋의 GitHub Pages 배포 완료를 기다립니다. 이후 이번 커밋에서 추가·수정·삭제된 공개 URL만 `api.indexnow.org`에 제출합니다. 공통 레이아웃·설정·데이터 변경으로 모든 페이지가 바뀐 경우에는 배포된 sitemap의 URL 전체를 제출합니다.
+`main` 브랜치에 공개 콘텐츠를 푸시하면 `.github/workflows/indexnow.yml`이 GitHub Actions에서 해당 커밋의 Pages 배포 성공을 확인합니다. 한 번에 여러 커밋을 올려도 푸시 전후를 비교해 추가·수정·삭제된 공개 URL만 `api.indexnow.org`에 제출합니다. 공통 레이아웃·설정·데이터 변경으로 모든 페이지가 바뀐 경우에는 배포된 sitemap의 URL 전체를 제출합니다.
 
-IndexNow 소유권 키는 사이트에 공개되어야 하는 프로토콜 키이며 비밀번호가 아닙니다. 키 파일은 `/d16572b6a4c3cec49332e841d46eb2f2.txt`에서 제공됩니다. 수동 재실행은 GitHub Actions의 **Submit changed URLs to IndexNow → Run workflow**에서 할 수 있습니다.
+IndexNow 소유권 키는 사이트에 공개되어야 하는 프로토콜 키이며 비밀번호가 아닙니다. 키 파일은 `/d16572b6a4c3cec49332e841d46eb2f2.txt`에서 제공됩니다.
+
+누락된 제출을 복구하려면 GitHub Actions의 **Submit changed URLs to IndexNow → Run workflow**에서 `main`을 선택하고 `before_sha`에 누락된 푸시 직전의 커밋 SHA 40자리를 입력합니다. 그 시점부터 현재까지의 변경분을 제출합니다. 비워 두면 마지막 커밋의 변경분만 제출합니다.
 
 ## 편집·검색 전략
 

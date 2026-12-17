@@ -18,8 +18,14 @@ on:
       - "topics.md"
       - "en/**"
   workflow_dispatch:
+    inputs:
+      before_sha:
+        description: "비교 기준 커밋 SHA 40자리 (비우면 직전 커밋과 비교)"
+        required: false
+        type: string
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -39,29 +45,43 @@ jobs:
       - name: Check out published commit
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Wait for the matching Pages deployment
         shell: bash
         run: |
+          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs?event=dynamic&head_sha=${GITHUB_SHA}"
           for attempt in {1..120}; do
-            state="$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq '[.status, .commit] | @tsv' 2>/dev/null || true)"
-            status="${state%%$'\t'*}"
-            commit="${state#*$'\t'}"
-            if [[ "$status" == "built" && "$commit" == "$GITHUB_SHA" ]]; then
-              echo "Pages deployment for $GITHUB_SHA is live."
-              exit 0
-            fi
-            echo "Waiting for Pages deployment (attempt $attempt/120: ${status:-unavailable} ${commit:-unknown})"
-            sleep 10
+            state="$(gh api "$endpoint" --jq '
+              .workflow_runs
+              | map(select(.path == "dynamic/pages/pages-build-deployment"))
+              | max_by(.id)
+              | if .status == "completed" then .conclusion else .status end // "pending"
+            ')"
+            case "$state" in
+              success)
+                echo "Pages deployment for $GITHUB_SHA is live."
+                exit 0
+                ;;
+              pending|queued|in_progress|waiting|requested)
+                echo "Waiting for Pages deployment (attempt $attempt/120: $state)"
+                sleep 10
+                ;;
+              *)
+                echo "Pages deployment for $GITHUB_SHA ended with $state." >&2
+                exit 1
+                ;;
+            esac
           done
           echo "Timed out waiting for the Pages deployment." >&2
           exit 1
 
       - name: Select changed public URLs
         shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before || inputs.before_sha }}
         run: |
-          before_sha="${{ github.event.before }}"
+          before_sha="$BEFORE_SHA"
           if [[ -z "$before_sha" || "$before_sha" == "0000000000000000000000000000000000000000" ]]; then
             before_sha="$(git rev-parse "${GITHUB_SHA}^")"
           fi
