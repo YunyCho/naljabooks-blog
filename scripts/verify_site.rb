@@ -1220,7 +1220,7 @@ if ai_paper_post.file?
     "Open Graph URL" => %(property="og:url" content="#{ai_paper_url}"),
     "published time" => 'property="article:published_time" content="2026-07-10T00:00:00+09:00"',
     "canonical URL" => %(rel="canonical" href="#{ai_paper_url}"),
-    "JSON-LD dateModified" => '"dateModified":"2026-07-10T00:00:00+09:00"',
+    "JSON-LD dateModified" => '"dateModified":"2026-12-30T00:00:00+09:00"',
     "JSON-LD datePublished" => '"datePublished":"2026-07-10T00:00:00+09:00"',
     "JSON-LD mainEntityOfPage" => %("@id":"#{ai_paper_url}")
   }.each do |label, marker|
@@ -1325,7 +1325,7 @@ if analogy_transfer_post.file?
     "Open Graph URL" => %(property="og:url" content="#{analogy_transfer_url}"),
     "published time" => 'property="article:published_time" content="2026-06-26T00:00:00+09:00"',
     "canonical URL" => %(rel="canonical" href="#{analogy_transfer_url}"),
-    "JSON-LD dateModified" => '"dateModified":"2026-09-15T00:00:00+09:00"',
+    "JSON-LD dateModified" => '"dateModified":"2026-12-30T00:00:00+09:00"',
     "JSON-LD datePublished" => '"datePublished":"2026-06-26T00:00:00+09:00"',
     "JSON-LD mainEntityOfPage" => %("@id":"#{analogy_transfer_url}")
   }.each do |label, marker|
