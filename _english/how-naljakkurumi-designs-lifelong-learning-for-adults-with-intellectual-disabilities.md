@@ -4,13 +4,13 @@ lang: en
 content_type: article
 translation_key: nalkku-lifelong-learning
 translation_status: ai-assisted
-source_updated: 2026-09-15
-translation_updated: 2026-09-15
+source_updated: 2026-12-30
+translation_updated: 2026-12-30
 title: "How Nalkku designs lifelong learning for adults with intellectual disabilities"
-description: "Nalkku's monthly paper-based program connects literacy, analogy, self-expression, and transfer into everyday life for adults with intellectual disabilities."
+description: "Nalkku is a monthly paper-based program for adults with intellectual disabilities. Learners work with a teacher to connect familiar experiences with new situations and express their own ideas."
 date: 2026-08-01
-updated: 2026-09-15
-last_modified_at: 2026-09-15
+updated: 2026-12-30
+last_modified_at: 2026-12-30
 author:
   name: "Nalja Books and Nalkku Editorial Team"
   url: "https://naljabooks.com"
@@ -32,15 +32,15 @@ toc:
   - id: nalkku-definition
     title: "What Nalkku is"
   - id: learning-cycle
-    title: "A month of learning, expression, and connection"
+    title: "Personal stories over the course of a month"
   - id: learning-tools
-    title: "Six tools with different roles"
+    title: "A page to return to"
   - id: levels-and-udl
-    title: "Learning together at individual levels"
+    title: "Different ways to take part"
   - id: ai-and-paper
-    title: "AI behind the scenes, paper in front of the learner"
+    title: "The learner sets the pace"
   - id: outcomes
-    title: "Documenting growth beyond correct answers"
+    title: "Recognizing progress in everyday life"
   - id: honest-boundaries
     title: "What Nalkku does not promise"
   - id: conclusion
@@ -62,17 +62,15 @@ sources:
     year: "2003"
     url: "https://doi.org/10.1037/0022-0663.95.2.393"
 ---
-A lifelong-learning program for adults with intellectual disabilities should do more than repeat school material. Learners need opportunities to express what they have understood in their own way and use it again in places such as a clinic, café, workplace, or community center. Nalkku is a monthly paper-based learning program that connects literacy, analogy learning, self-expression, and transfer into everyday life. Each month, learners develop ideas, record them by hand, and build a structure in which learning can carry into life.
+A text from a clinic says that an appointment time has changed. Reading that message matters when the reader can work out the new time and tell the person who plans to go along. Nalkku is a monthly program in which adults with intellectual disabilities use paper workbooks with a teacher and explore how to apply what they learn in everyday life.
 
 “Lifelong education for people with developmental disabilities” is a broad expression that may include people with intellectual disabilities, autistic people, and others. This article focuses on adults with intellectual disabilities who have foundational reading and writing skills. It may inform broader discussion, but it does not assume that everyone within the developmental-disability category learns in the same way.
 
 ## Summary {#summary}
 
-- Nalkku is a monthly program connecting literacy, expression, and everyday transfer for adults with intellectual disabilities.
-- Each month moves through three stages: learning, expression, and connection.
-- Materials offer three levels around the same topic so learners can participate together without being separated by ability.
-- AI assists with drafts and personalization; people remain responsible for educational judgment and final review.
-- Progress records include forms of expression, needed prompts, and changes in everyday application, not only correct-answer rates.
+- Nalkku helps adults with intellectual disabilities draw on familiar experiences to make sense of new situations.
+- Learners explore a shared topic and express their ideas in ways that suit them, including speech, writing, and drawing.
+- Teachers listen to each learner and help them find opportunities to use what they learn in everyday life.
 
 ## Lifelong learning should connect with life {#lifelong-learning}
 
@@ -82,57 +80,38 @@ Korea's National Center for Lifelong Education Promotion for People with Disabil
 
 ## What Nalkku is {#nalkku-definition}
 
-Nalkku is not a stack of worksheets designed simply to increase the number of reading questions completed. One monthly package brings together understanding, recording personal experience through speech, writing, or drawing, and carrying a learned relationship into another everyday situation.
+Nalkku centers on paper activities that invite learners to reason by analogy. An analogy draws attention to a relationship that two different situations share. If a film starts later than planned, you might call the friend you’re meeting at the cinema. That experience can help you remember to tell the person coming with you to the clinic about a new appointment time.
 
-Its central principle is analogy. Analogy is not about finding two things that look alike; it is about recognizing a similar relationship within different situations. Placing cases side by side and identifying a shared structure can support transfer of a learned principle to a new problem.[4](#source-4) This does not mean analogy activities alone improve everyday functioning for every learner. Familiar experience, language comprehension, and support requirements must be considered together.
+Recognizing a shared relationship across examples can help people apply a familiar principle to a new problem.[4](#source-4) The support each person needs to do this in everyday life varies.
 
-## A month of learning, expression, and connection {#learning-cycle}
+## Personal stories over the course of a month {#learning-cycle}
 
-Each Nalkku month moves through three stages:
+The same topic can bring different memories to mind. One person may remember feeling lost when plans changed. Another may recall how much it meant that a friend called ahead. Telling that story in their own words is part of learning.
 
-1. **Learning:** Read a short text, learn key vocabulary, and compare the relationships in two situations.
-2. **Expression:** Move beyond selecting an answer and record personal ideas and experience through speech, writing, or drawing.
-3. **Connection:** Ask, “What about my situation?” and “What could I try next?” and choose a small action to attempt in everyday life.
+## A page to return to {#learning-tools}
 
-This cycle connects the success of understanding with the recognition that “I have a story to tell” and “I can use this somewhere else.” Transfer is designed explicitly into questions and activities rather than left to chance.
+A page holds the words a learner chose and the picture they drew. A month later, they can look back at what they were thinking. If they want to share a story with someone else, that page can start a conversation.
 
-## Six tools with different roles {#learning-tools}
+## Different ways to take part {#levels-and-udl}
 
-The components are not multiple copies of the same kind of worksheet.
+Some people are most comfortable writing down their ideas. Others express themselves more readily by pointing to a picture as they speak. Universal Design for Learning encourages multiple ways to participate, make sense of information, and express ideas.[3](#source-3)
 
-- **Analogy workbook:** A tool for reading, identifying relationships, answering extension questions, and telling one's own story
-- **Reading and writing sheets:** A reading tool supporting easy information, copying, and reading aloud
-- **Routine challenge book:** A time-based tool for choosing a small goal and reflecting on practice and emotion
-- **Free-expression notebook:** A tool for bringing out preferences and ideas without a predetermined correct answer
-- **Nalkku News:** A social-connection tool for encountering another learner's story in accessible language
-- **Facilitator record:** A documentation tool that carries needed prompts, forms of expression, and possible transfer into the next design decision
+In Nalkku, learners explore the same topic in their own ways. Teachers pay attention to each person’s experience and draw on it as they plan future activities.
 
-Sentences, choices, drawings, and practice records become a small paper portfolio. Its value is not primarily the quantity completed, but the accumulated experience of being a person who learns and leaves a record.
+## The learner sets the pace {#ai-and-paper}
 
-## Learning together at individual levels {#levels-and-udl}
+On paper, learners can pause until an idea comes to mind, write it down, erase it, or read it again. They decide when to turn the page.
 
-Within one group, people differ in reading pace, sentence comprehension, speech, and writing. Nalkku keeps the topic and activity sequence shared while adjusting sentence length, vocabulary, number of options, relational complexity, and prompts across three levels.
+When AI helps prepare materials, people remain responsible for educational decisions and final review. Nalkku keeps learners’ real names, contact details, addresses, diagnostic information, counseling transcripts, and facial photographs out of generative AI systems.
 
-The goal is not to separate people according to ability. It is to let everyone encounter the same topic through an accessible route. Universal Design for Learning recommends multiple pathways for engagement, access to information, and expression, along with graduated support and opportunities for transfer and generalization.[3](#source-3) Keeping pointing, choosing, speaking, writing, and drawing open as valid forms of response follows the same principle.
+## Recognizing progress in everyday life {#outcomes}
 
-## AI behind the scenes, paper in front of the learner {#ai-and-paper}
-
-The learner encounters paper. They can open it, read, write, color, attach something, and return to an earlier page. Paper allows a person to leave a trace at their own pace without screen transitions or automatic scoring.
-
-Behind the scenes, AI assists designers in varying difficulty, developing interest-based examples, and organizing growth records. An AI draft is never distributed as-is. A person reviews adult-appropriate language, accuracy, difficulty, safety, and respect before deciding the final material. Learners' names, contact details, addresses, diagnostic information, counseling transcripts, and facial photographs are not entered into generative AI systems.
-
-## Documenting growth beyond correct answers {#outcomes}
-
-A correct-answer rate is one part of an activity result, not the whole result. Records can show whether a learner initially needed an example but later answered from options alone, expressed an idea through a drawing instead of speech, connected a text with personal experience, or recognized a similar principle in another place.
-
-These records are not used to score the learner. They inform the next month's sentence length, prompts, and forms of expression. For an organization, they help explain the learning process. For the learner, they preserve choices and sentences that make growth visible over time.
+Imagine someone reading the clinic’s message and saying, “I should tell the person who’s coming with me.” A score alone cannot tell us who came to mind or why the reader wanted to get in touch. That is why it matters for teachers and families to ask learners how they used what they learned outside the classroom.
 
 ## What Nalkku does not promise {#honest-boundaries}
 
-Nalkku does not replace a formal curriculum, medical care, or rehabilitation. It does not promise dramatic change in a short period, and it does not claim that analogy activities increase intelligence.
-
-What Nalkku seeks to create is a structure for repeated, meaningful participation. One person may write a paragraph; another may choose one sentence or leave one drawing. Beginning from the fact that pace and outcomes differ, the program provides continuing experiences of learning, expression, and connection and documents the context of change honestly.
+Nalkku does not replace a formal curriculum, medical care, or rehabilitation. It makes no promise of rapid change or increased intelligence through analogy activities. The pace of learning and the changes people experience vary from person to person.
 
 ## Conclusion {#conclusion}
 
-Lifelong learning for adults with intellectual disabilities is not remedial schooling after school age. It creates continuing opportunities to understand, express, and choose as an adult. Nalkku proposes a monthly structure that begins with accessible information and moves through analogy questions, self-expression, transfer into daily life, and a paper record. Its principle is simple on the surface, deep in design, and tangible in the learner's own hands.
+When choosing a lifelong learning program, start by asking the person who will take part, “What’s one thing you’d like to try doing for yourself?” Nalkku aims to make room for that answer in class and give learners opportunities to put their ideas into practice.

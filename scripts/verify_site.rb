@@ -500,7 +500,7 @@ SEO_PILLARS = {
       /archive/why-analogy-matters/
       /archive/how-ai-can-support-learning-for-people-with-intellectual-disabilities/
     ],
-    updated: Date.new(2026, 9, 15)
+    updated: Date.new(2026, 12, 30)
   },
   "_posts/2026-07-14-why-literacy-support-is-needed-for-mild-intellectual-disability-youth-and-adults.md" => {
     primary_query: "경도 지적장애 문해력 교육",
@@ -1021,11 +1021,11 @@ if nalkku_lifelong_post.file?
   html = nalkku_lifelong_post.read
   {
     "Open Graph title" => 'property="og:title" content="성인 지적장애인 평생교육 프로그램: 생활 중심 설계 원칙"',
-    "Open Graph description" => 'property="og:description" content="성인 지적장애인 평생교육 프로그램과 발달장애인 평생교육을 찾는 기관과 가족을 위해 문해력·유추·자기표현·일상 전이를 잇는 날자꾸러미의 구성과 운영 원칙을 소개합니다."',
+    "Open Graph description" => 'property="og:description" content="성인 지적장애인 평생교육 프로그램을 찾는 기관과 가족을 위해, 발달장애인 평생교육 현장에서 날자꾸러미가 지적장애인의 일상과 배움을 어떻게 잇는지 소개합니다."',
     "Open Graph URL" => %(property="og:url" content="#{nalkku_lifelong_url}"),
     "published time" => 'property="article:published_time" content="2026-08-01T00:00:00+09:00"',
     "canonical URL" => %(rel="canonical" href="#{nalkku_lifelong_url}"),
-    "JSON-LD dateModified" => '"dateModified":"2026-09-15T00:00:00+09:00"',
+    "JSON-LD dateModified" => '"dateModified":"2026-12-30T00:00:00+09:00"',
     "JSON-LD datePublished" => '"datePublished":"2026-08-01T00:00:00+09:00"',
     "JSON-LD mainEntityOfPage" => %("@id":"#{nalkku_lifelong_url}")
   }.each do |label, marker|
